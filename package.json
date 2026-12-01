@@ -1,0 +1,19 @@
+{
+  "name": "stowpoint",
+  "private": true,
+  "description": "Stowpoint: AI inventory for boats, RVs and cabins. Monorepo root: mobile/ (Expo app) + backend/ (scan API).",
+  "scripts": {
+    "setup": "npm --prefix mobile ci && npm --prefix backend ci",
+    "check": "npm run check:contract && npm run check:secrets && npm run check:mobile && npm run check:backend",
+    "check:contract": "node scripts/sync-contract.mjs --check",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "check:mobile": "npm --prefix mobile run typecheck && npm --prefix mobile run lint && npm --prefix mobile test -- --silent",
+    "check:backend": "npm --prefix backend run typecheck && npm --prefix backend test",
+    "sync:contract": "node scripts/sync-contract.mjs",
+    "assets": "node scripts/generate-assets.mjs",
+    "screenshots": "npm --prefix mobile run export:web && node scripts/screenshots.mjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

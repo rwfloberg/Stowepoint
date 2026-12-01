@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Env & secrets (commit only *.example)
+.env
+.env.*
+!.env.example
+*.pem
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.jks
+
+# Build output
+mobile/dist/
+mobile/.expo/
+mobile/web-build/
+mobile/expo-env.d.ts
+mobile/ios/
+mobile/android/
+*.tsbuildinfo
+
+# Supabase local state
+backend/supabase/.branches/
+backend/supabase/.temp/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+npm-debug.*
