@@ -17,39 +17,43 @@
 
 ## Try it on your iPhone (free, no Apple Developer account)
 
-You need a computer (Mac or Windows) with [Node.js 22+](https://nodejs.org) and the free **Expo Go** app on your iPhone.
+**Full step-by-step guide for Mac and Windows, with troubleshooting: [docs/testing-on-iphone.md](docs/testing-on-iphone.md).**
 
-1. Get the code:
+The short version:
 
-   ```bash
-   git clone https://github.com/rwfloberg/Stowepoint.git
-   ```
+1. Install [Node.js LTS](https://nodejs.org) on your computer and create a free account at [expo.dev](https://expo.dev/signup).
+2. Get the code with [GitHub Desktop](https://desktop.github.com) by cloning `rwfloberg/Stowepoint`.
+3. Go to the app folder:
 
    ```bash
    cd Stowepoint/mobile
    ```
 
-2. Install dependencies:
+4. Install its packages:
 
    ```bash
    npm install
    ```
 
-3. Start the development server:
+5. Sign in to Expo:
+
+   ```bash
+   npx expo login
+   ```
+
+6. On your iPhone (iOS 16.4+), install **Expo Go** from the App Store and sign in with the **same** Expo account.
+7. Start the app:
 
    ```bash
    npx expo start
    ```
 
-4. Open the iPhone **Camera**, point it at the QR code in the terminal, and tap the banner. It opens in Expo Go.
-   - If your phone and computer aren't on the same Wi-Fi, run `npx expo start --tunnel` instead.
-5. Tap **Explore with demo data** to load a boat, an RV and a cabin. Then go to **Scan → Sample** to see a full AI scan, using the demo recognizer.
-
-To photograph your own fridge, allow camera access when asked. In demo mode every scan returns sample items. For real recognition, see the next section.
+   Scan the QR code with the iPhone Camera, then tap **Open in Expo Go**.
+8. Tap **Explore with demo data**, then **Scan → Sample** to see a full scan using the built-in demo recognizer.
 
 ### Real AI scans (Claude vision)
 
-The app never holds the API key. It talks to our backend, which calls Claude.
+The app never holds the API key. It talks to our backend, which calls Claude. The detailed walkthrough is in [Part 3 of the guide](docs/testing-on-iphone.md#part-3-real-ai-scans-from-your-phone-claude).
 
 1. Install the backend's dependencies:
 
