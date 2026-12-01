@@ -1,0 +1,6 @@
+# Supabase project config (partial). `supabase init` / `supabase link` fill in the rest.
+project_id = "stowpoint"
+
+[functions.scan]
+# The gateway rejects requests without a valid user JWT (anonymous sign-ins count).
+verify_jwt = true

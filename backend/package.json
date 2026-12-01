@@ -1,0 +1,24 @@
+{
+  "name": "stowpoint-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Scan API: proxies photos to Claude vision with auth, metering and rate limits. Runs as a Supabase Edge Function (Deno) and locally via Node.",
+  "scripts": {
+    "dev": "tsx --env-file-if-exists=.env.local dev-server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "deploy": "supabase functions deploy scan"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.15.0",
+    "@supabase/supabase-js": "^2.120.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
