@@ -1,0 +1,10 @@
+{
+  "appName": "Stowpoint",
+  "tagline": "Know what’s aboard before you shop.",
+  "slug": "stowpoint",
+  "scheme": "stowpoint",
+  "bundleId": "com.stowpoint.app",
+  "aiProviderName": "Anthropic",
+  "aiModelFamily": "Claude",
+  "privacyContactEmail": "privacy@example.com"
+}
