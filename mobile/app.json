@@ -1,3 +1,10 @@
 {
-  "expo": {}
+  "expo": {
+    "owner": "rwfloberg",
+    "extra": {
+      "eas": {
+        "projectId": "b4e628ae-2872-47f7-90ae-f0351ebeccf4"
+      }
+    }
+  }
 }
