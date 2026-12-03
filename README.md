@@ -161,7 +161,7 @@ The API contract (`backend/.../_shared/contract.ts`) is the source of truth. `np
 
 - [ ] Run the validation experiments in [market-sizing.md](docs/market-sizing.md) §4. Start with the free hands-on SnapFind test.
 - [ ] **Model bake-off:** run 20+ real photos through Opus 5.5, Sonnet 5.5 and Haiku 5.5. Set `SCAN_MODEL` and the pricing caps from the results.
-- [ ] Choose a real bundle id in `mobile/src/config/brand.json`; it can't change after release. Set a real privacy contact email.
+- [x] Bundle id set: `com.rwfloberg.stowpoint`. Set a real privacy contact email.
 - [ ] USPTO search and domain for "Stowpoint".
 - [ ] Supabase project: run the migration, deploy the function, enable anonymous sign-ins (M2).
 - [ ] Apple Developer Program ($99/yr), then `eas build` and TestFlight.
