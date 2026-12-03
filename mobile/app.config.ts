@@ -1,10 +1,16 @@
-import type { ExpoConfig } from 'expo/config';
+import type { ConfigContext, ExpoConfig } from 'expo/config';
 // Plain JSON so the Expo config loader (Node) can read it.
 import BRAND from './src/config/brand.json';
 
 const NAVY = '#0B1F3A';
 
-const config: ExpoConfig = {
+/**
+ * Extends app.json, which holds only what EAS CLI writes there (`owner`,
+ * `extra.eas.projectId` from `eas init`). Everything else lives here.
+ * Keep `...config` first so those linked values survive.
+ */
+export default ({ config }: ConfigContext): ExpoConfig => ({
+  ...config,
   name: BRAND.appName,
   slug: BRAND.slug,
   scheme: BRAND.scheme,
@@ -51,6 +57,4 @@ const config: ExpoConfig = {
     ],
     ['expo-splash-screen', { backgroundColor: NAVY, image: './assets/splash-icon.png', imageWidth: 180 }],
   ],
-};
-
-export default config;
+});
