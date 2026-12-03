@@ -3,9 +3,9 @@
  * app.config.ts (plain Node) and the app read the same file.
  * Renaming the app = edit brand.json (and the store listing). Nothing else.
  *
- * TODO before the first EAS build:
- *  - bundleId: use a reverse-DNS domain you own (e.g. com.yourcompany.inventory).
- *    It cannot change after publishing, so keep it name-neutral.
+ * bundleId is permanent once the app is in App Store Connect; never change it.
+ *
+ * TODO before external TestFlight testers or the App Store:
  *  - privacyContactEmail: a real inbox.
  */
 import brand from './brand.json';

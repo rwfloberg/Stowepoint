@@ -146,6 +146,7 @@ The API contract (`backend/.../_shared/contract.ts`) is the source of truth. `np
 | `npm run assets` | Regenerate the icon, splash and sample photo from `scripts/generate-assets.mjs` (needs Playwright) |
 | `npm --prefix mobile start` | Run the app (Expo) |
 | `npm --prefix backend run dev` | Run the scan server locally |
+| `npm --prefix mobile run testflight:demo` | Build the demo app on EAS and upload it to TestFlight ([guide](docs/testflight.md)) |
 
 ## Documentation
 
@@ -155,6 +156,7 @@ The API contract (`backend/.../_shared/contract.ts`) is the source of truth. `np
 - [Decision records](docs/adr/).
 - [Privacy policy](docs/privacy/privacy-policy.md) and [App Privacy label answers](docs/privacy/app-privacy-label.md).
 - [Testing on iPhone](docs/testing-on-iphone.md): the manual checklist for what can't be tested in CI.
+- [TestFlight demo build](docs/testflight.md): EAS build and TestFlight upload, step by step. A manual GitHub workflow runs it too.
 - [Scan prompt and changelog](docs/prompts/scan-system-prompt.md).
 
 ## Before launch
@@ -164,6 +166,6 @@ The API contract (`backend/.../_shared/contract.ts`) is the source of truth. `np
 - [x] Bundle id set: `com.rwfloberg.stowpoint`. Set a real privacy contact email.
 - [ ] USPTO search and domain for "Stowpoint".
 - [ ] Supabase project: run the migration, deploy the function, enable anonymous sign-ins (M2).
-- [ ] Apple Developer Program ($99/yr), then `eas build` and TestFlight.
+- [ ] Apple Developer Program ($99/yr), then the first demo build on TestFlight. The build and upload are set up; follow [docs/testflight.md](docs/testflight.md).
 - [ ] Subscriptions through StoreKit or RevenueCat (M3). The paywall is a placeholder today.
 - [ ] Have a lawyer review the privacy policy before publishing it.
