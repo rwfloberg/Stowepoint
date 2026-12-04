@@ -145,7 +145,7 @@ Each build counts toward your Expo plan's monthly build allowance. See **Billing
 ## Demo builds and production builds
 
 - Both profiles use the same bundle ID, so they share one App Store Connect app, one TestFlight and one series of build numbers.
-- Every demo build carries a TestFlight **What to Test** note saying it's a demo, and the app's Settings screen says **Demo scanner**.
+- The app's Settings screen says **Demo scanner** on every demo build. EAS can't set the TestFlight **What to Test** note on the free plan (it's Enterprise-only), so type it in App Store Connect under TestFlight if you want one.
 - **Never send a demo build to App Review.** When you submit for review, pick a `production` build.
 - The `production` profile isn't ready yet. It needs the deployed backend (M2) and `EXPO_PUBLIC_SCAN_ENDPOINT` set for that build.
 
@@ -160,6 +160,7 @@ Each build counts toward your Expo plan's monthly build allowance. See **Billing
 | `App Store Connect API Keys cannot be set up in --non-interactive mode` | Run `npm run testflight:demo` once on your computer and answer **Yes** to creating the API key. |
 | The GitHub run fails at **Check the one-time setup** | The error names the missing piece: the `EXPO_TOKEN` secret, the project ID in `app.json`, or `ascAppId` in `eas.json`. |
 | The build fails on EAS | Open the build link and find the first red error in the log. Paste it to Claude. |
+| `Failed to schedule iOS submission` … `changelog` … `Enterprise plan only` | An older script passed a What to Test note. Pull the latest code, then upload the finished build with `npx eas-cli@latest submit --platform ios --profile demo --latest`. |
 | The build is stuck at **Missing Compliance** | It shouldn't be: the app declares that it uses no non-exempt encryption. If it happens, answer the question in App Store Connect under TestFlight. |
 | Apple emails **ITMS-91053: Missing API declaration** | The app needs a privacy-manifest entry. Paste the email to Claude; the fix goes in `ios.privacyManifests` in `mobile/app.config.ts`. |
 | No build in TestFlight after an hour | In App Store Connect, open the app, then **TestFlight**, then **iOS Builds**, and check its status. Apple emails you if processing failed. |

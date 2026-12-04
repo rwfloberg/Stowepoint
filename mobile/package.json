@@ -54,7 +54,7 @@
     "lint": "eslint .",
     "test": "jest",
     "export:web": "expo export --platform web --output-dir dist",
-    "testflight:demo": "npx --yes eas-cli@latest build --platform ios --profile demo --auto-submit --what-to-test \"Demo build: scans use the built-in sample scanner (no AI calls), so any photo gives the same results. Start with Explore with demo data, then try Scan, Search and Shopping mode.\"",
+    "testflight:demo": "npx --yes eas-cli@latest build --platform ios --profile demo --auto-submit",
     "doctor": "expo-doctor"
   },
   "private": true,
