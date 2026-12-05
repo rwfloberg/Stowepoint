@@ -1,12 +1,16 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Redirect, router, Tabs } from 'expo-router';
-import { Platform, Pressable, StyleSheet, View, type ColorValue } from 'react-native';
+import { Pressable, StyleSheet, View, type ColorValue } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useQuery } from '../../state/DataProvider';
 import { haptics } from '../../state/platform';
 import { SETTINGS } from '../../state/settings';
 import { useTheme } from '../../theme/ThemeProvider';
 import { palette } from '../../theme/tokens';
 import { fonts } from '../../theme/typography';
+
+/** Height of the tab bar above the home-indicator inset. */
+const TAB_BAR_HEIGHT = 68;
 
 function ScanTabButton() {
   return (
@@ -29,6 +33,7 @@ function ScanTabButton() {
 
 export default function TabsLayout() {
   const { c } = useTheme();
+  const insets = useSafeAreaInsets();
   const onboarding = useQuery((r) => r.getSetting<boolean>(SETTINGS.onboardingDone, false), []);
 
   if (onboarding.loading) return null;
@@ -49,7 +54,9 @@ export default function TabsLayout() {
         tabBarStyle: {
           backgroundColor: c.tabBar,
           borderTopColor: c.border,
-          height: Platform.OS === 'web' ? 68 : undefined,
+          // Size the bar ourselves: the default height doesn't allow for paddingTop,
+          // which pushed the labels under the iPhone home indicator.
+          height: TAB_BAR_HEIGHT + insets.bottom,
           paddingTop: 6,
         },
       }}
